@@ -1,0 +1,29 @@
+flowchart LR
+  1["Source Data Ingestion"]
+  2["Query Generation"]
+  3["Hybrid Retrieval"]
+  4["Score Fusion & Deduplication"]
+  5["Pretraining"]
+  6["Evaluation"]
+  1 -->|Generate Queries| 2
+  2 -->|Retrieve Candidates| 3
+  3 -->|Fuse & Deduplicate| 4
+  4 -->|Curate Dataset| 5
+  5 -->|Test & Evaluate| 6
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_1["Source Data Ingestion"]
+    h_2["Query Generation"]
+    h_3["Hybrid Retrieval"]
+    h_4["Score Fusion & Deduplication"]
+    h_5["Pretraining"]
+    h_6["Evaluation"]
+    h_1 --> h_2
+    h_2 --> h_3
+    h_3 --> h_4
+    h_4 --> h_5
+    h_5 --> h_6
+  end
+  fail["Failure / abstain"]
+  h_6 -.-> fail

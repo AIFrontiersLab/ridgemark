@@ -1,0 +1,9 @@
+services:
+  continued-pretraining-pipeline:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      CONTINUED_PRETRAINING_PIPELINE_CONFIG: /app/config/development.toml
+      CONTINUED_PRETRAINING_PIPELINE_HTTP__HOST: 0.0.0.0
+    volumes:
+      - ./var:/app/var

@@ -1,0 +1,9 @@
+flowchart LR
+    lb[Ingress / load balancer] --> svc[Service]
+    svc --> p1[continued-pretraining-pipeline pod 1]
+    svc --> p2[continued-pretraining-pipeline pod 2]
+    svc --> p3[continued-pretraining-pipeline pod N]
+    hpa[HorizontalPodAutoscaler] -. scales .-> p1
+    cm[(ConfigMap: TOML profile)] -.-> p1
+    prom[(Prometheus)] -. scrapes /metrics .-> svc
+    pvc[(Volume: jsonl runs + audit)] -.-> p1

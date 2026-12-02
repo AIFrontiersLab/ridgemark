@@ -1,0 +1,63 @@
+{
+  "boxes": [
+    {
+      "detail": "Raw domain documents are indexed into both a lexical index (BM25) and a dense vector index.",
+      "id": "1",
+      "label": "Source Data Ingestion"
+    },
+    {
+      "detail": "Domain-specific queries or keywords are generated to retrieve relevant chunks.",
+      "id": "2",
+      "label": "Query Generation"
+    },
+    {
+      "detail": "Candidates are retrieved from both indices.",
+      "id": "3",
+      "label": "Hybrid Retrieval"
+    },
+    {
+      "detail": "Scores are normalized and fused. Diversity constraints are applied to select a non-redundant, high-quality subset.",
+      "id": "4",
+      "label": "Score Fusion & Deduplication"
+    },
+    {
+      "detail": "The curated dataset is used to continue pretraining the base LLM.",
+      "id": "5",
+      "label": "Pretraining"
+    },
+    {
+      "detail": "Model is tested on domain-specific tasks and general benchmarks.",
+      "id": "6",
+      "label": "Evaluation"
+    }
+  ],
+  "flows": [
+    {
+      "from": "1",
+      "label": "Generate Queries",
+      "to": "2"
+    },
+    {
+      "from": "2",
+      "label": "Retrieve Candidates",
+      "to": "3"
+    },
+    {
+      "from": "3",
+      "label": "Fuse & Deduplicate",
+      "to": "4"
+    },
+    {
+      "from": "4",
+      "label": "Curate Dataset",
+      "to": "5"
+    },
+    {
+      "from": "5",
+      "label": "Test & Evaluate",
+      "to": "6"
+    }
+  ],
+  "subtitle": "Hybrid Retrieval-Augmented Pretraining",
+  "title": "Continued Pretraining Pipeline"
+}
